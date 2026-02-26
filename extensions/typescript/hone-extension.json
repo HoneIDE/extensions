@@ -1,0 +1,164 @@
+{
+  "id": "hone.typescript",
+  "name": "TypeScript & JavaScript",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "TypeScript and JavaScript language support including IntelliSense, refactoring, and snippets",
+  "license": "MIT",
+  "engines": {
+    "hone": ">=0.1.0"
+  },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "typescript",
+        "extensions": [".ts", ".mts", ".cts"],
+        "aliases": ["TypeScript", "ts"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "typescriptreact",
+        "extensions": [".tsx"],
+        "aliases": ["TypeScript React", "tsx"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "javascript",
+        "extensions": [".js", ".mjs", ".cjs"],
+        "aliases": ["JavaScript", "js"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "javascriptreact",
+        "extensions": [".jsx"],
+        "aliases": ["JavaScript React", "jsx"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "typescript-language-server",
+        "name": "TypeScript Language Server",
+        "languageIds": ["typescript", "typescriptreact", "javascript", "javascriptreact"],
+        "command": "typescript-language-server",
+        "args": ["--stdio"],
+        "transport": "stdio",
+        "initializationOptions": {
+          "preferences": {
+            "includeCompletionsForModuleExports": true,
+            "includeCompletionsWithInsertText": true
+          }
+        },
+        "settings": {
+          "typescript.format.semicolons": "insert",
+          "typescript.inlayHints.parameterNames.enabled": "none",
+          "typescript.inlayHints.parameterTypes.enabled": false,
+          "typescript.inlayHints.variableTypes.enabled": false
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "hone.typescript.organizeImports",
+        "title": "Organize Imports",
+        "category": "TypeScript"
+      },
+      {
+        "command": "hone.typescript.addMissingImports",
+        "title": "Add All Missing Imports",
+        "category": "TypeScript"
+      },
+      {
+        "command": "hone.typescript.renameFile",
+        "title": "Rename File and Update Imports",
+        "category": "TypeScript"
+      },
+      {
+        "command": "hone.typescript.goToSourceDefinition",
+        "title": "Go to Source Definition",
+        "category": "TypeScript"
+      },
+      {
+        "command": "hone.typescript.restartServer",
+        "title": "Restart Language Server",
+        "category": "TypeScript"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "typescript",
+        "path": "./snippets/typescript.json"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/typescript.json"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/javascript.json"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/javascript.json"
+      }
+    ],
+    "configuration": {
+      "title": "TypeScript",
+      "properties": {
+        "typescript.format.semicolons": {
+          "type": "string",
+          "default": "insert",
+          "enum": ["insert", "remove"],
+          "description": "Whether to insert or remove semicolons at the end of statements"
+        },
+        "typescript.format.indentSize": {
+          "type": "number",
+          "default": 2,
+          "description": "Number of spaces for indentation"
+        },
+        "typescript.suggest.includeCompletionsForModuleExports": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include auto-imports in completions"
+        },
+        "typescript.inlayHints.parameterNames.enabled": {
+          "type": "string",
+          "default": "none",
+          "enum": ["none", "literals", "all"],
+          "description": "Show parameter name inlay hints"
+        },
+        "typescript.inlayHints.variableTypes.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show variable type inlay hints"
+        },
+        "typescript.inlayHints.functionLikeReturnTypes.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show return type inlay hints for functions"
+        },
+        "typescript.preferences.importModuleSpecifier": {
+          "type": "string",
+          "default": "shortest",
+          "enum": ["shortest", "relative", "non-relative", "project-relative"],
+          "description": "Preferred style for auto-import module specifiers"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.typescript.organizeImports",
+        "key": "shift+alt+o",
+        "mac": "shift+alt+o",
+        "when": "editorTextFocus && editorLangId =~ /typescript|javascript/"
+      }
+    ]
+  }
+}

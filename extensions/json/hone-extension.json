@@ -1,0 +1,96 @@
+{
+  "id": "hone.json",
+  "name": "JSON",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "JSON and JSONC language support with schema validation",
+  "license": "MIT",
+  "engines": { "hone": ">=0.1.0" },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:json",
+    "onLanguage:jsonc"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "json",
+        "extensions": [".json"],
+        "aliases": ["JSON", "json"],
+        "filenames": ["package.json", "tsconfig.json", ".eslintrc.json", ".prettierrc"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "jsonc",
+        "extensions": [".jsonc"],
+        "aliases": ["JSON with Comments", "jsonc"],
+        "filenames": ["tsconfig.json", "tsconfig.*.json", ".vscode/settings.json"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "vscode-json-language-server",
+        "name": "JSON Language Server",
+        "languageIds": ["json", "jsonc"],
+        "command": "vscode-json-language-server",
+        "args": ["--stdio"],
+        "transport": "stdio",
+        "initializationOptions": {
+          "provideFormatter": true,
+          "handledSchemaProtocols": ["file", "http", "https"]
+        }
+      }
+    ],
+    "commands": [
+      { "command": "hone.json.sortKeys", "title": "Sort JSON Keys", "category": "JSON" },
+      { "command": "hone.json.formatDocument", "title": "Format JSON", "category": "JSON" },
+      { "command": "hone.json.minify", "title": "Minify JSON", "category": "JSON" }
+    ],
+    "configuration": {
+      "title": "JSON",
+      "properties": {
+        "json.schemas": {
+          "type": "array",
+          "default": [],
+          "description": "Custom schema associations",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fileMatch": { "type": "array", "items": { "type": "string" } },
+              "url": { "type": "string" }
+            }
+          }
+        },
+        "json.format.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable JSON formatting"
+        },
+        "json.format.keepLines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep existing line structure when formatting"
+        },
+        "json.validate.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable JSON validation"
+        },
+        "json.schemaDownload.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow downloading schemas from the internet"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.json.sortKeys",
+        "key": "ctrl+shift+j s",
+        "mac": "cmd+shift+j s",
+        "when": "editorTextFocus && editorLangId =~ /json/"
+      }
+    ]
+  }
+}

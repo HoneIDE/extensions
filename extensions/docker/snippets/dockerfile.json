@@ -1,0 +1,95 @@
+{
+  "FROM": {
+    "prefix": "from",
+    "body": ["FROM ${1:ubuntu}:${2:latest}"],
+    "description": "FROM instruction"
+  },
+  "FROM with alias": {
+    "prefix": "froma",
+    "body": ["FROM ${1:node}:${2:18-alpine} AS ${3:builder}"],
+    "description": "FROM instruction with alias"
+  },
+  "RUN": {
+    "prefix": "run",
+    "body": ["RUN ${0}"],
+    "description": "RUN instruction"
+  },
+  "RUN apt-get": {
+    "prefix": "runa",
+    "body": [
+      "RUN apt-get update && apt-get install -y \\",
+      "\t${1:package} \\",
+      "\t&& rm -rf /var/lib/apt/lists/*"
+    ],
+    "description": "RUN apt-get install"
+  },
+  "COPY": {
+    "prefix": "copy",
+    "body": ["COPY ${1:src} ${2:dest}"],
+    "description": "COPY instruction"
+  },
+  "ADD": {
+    "prefix": "add",
+    "body": ["ADD ${1:src} ${2:dest}"],
+    "description": "ADD instruction"
+  },
+  "WORKDIR": {
+    "prefix": "wd",
+    "body": ["WORKDIR ${1:/app}"],
+    "description": "WORKDIR instruction"
+  },
+  "ENV": {
+    "prefix": "env",
+    "body": ["ENV ${1:KEY}=${2:value}"],
+    "description": "ENV instruction"
+  },
+  "ARG": {
+    "prefix": "arg",
+    "body": ["ARG ${1:name}=${2:default}"],
+    "description": "ARG instruction"
+  },
+  "EXPOSE": {
+    "prefix": "exp",
+    "body": ["EXPOSE ${1:8080}"],
+    "description": "EXPOSE instruction"
+  },
+  "CMD": {
+    "prefix": "cmd",
+    "body": ["CMD [\"${1:executable}\", \"${2:args}\"]"],
+    "description": "CMD instruction"
+  },
+  "ENTRYPOINT": {
+    "prefix": "ep",
+    "body": ["ENTRYPOINT [\"${1:executable}\"]"],
+    "description": "ENTRYPOINT instruction"
+  },
+  "LABEL": {
+    "prefix": "lbl",
+    "body": ["LABEL ${1:maintainer}=\"${2:name}\""],
+    "description": "LABEL instruction"
+  },
+  "HEALTHCHECK": {
+    "prefix": "hc",
+    "body": ["HEALTHCHECK --interval=${1:30s} --timeout=${2:10s} --retries=${3:3} \\", "\tCMD ${0:curl -f http://localhost/ || exit 1}"],
+    "description": "HEALTHCHECK instruction"
+  },
+  "Node.js App": {
+    "prefix": "node",
+    "body": [
+      "FROM node:${1:18-alpine} AS builder",
+      "WORKDIR /app",
+      "COPY package*.json ./",
+      "RUN npm ci",
+      "COPY . .",
+      "RUN npm run build",
+      "",
+      "FROM node:${1:18-alpine}",
+      "WORKDIR /app",
+      "COPY --from=builder /app/dist ./dist",
+      "COPY --from=builder /app/node_modules ./node_modules",
+      "EXPOSE ${2:3000}",
+      "CMD [\"node\", \"dist/index.js\"]"
+    ],
+    "description": "Multi-stage Node.js app"
+  }
+}

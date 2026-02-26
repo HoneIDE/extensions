@@ -1,0 +1,132 @@
+{
+  "id": "hone.html-css",
+  "name": "HTML & CSS",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "HTML, CSS, SCSS, and Less language support with Emmet abbreviation expansion",
+  "license": "MIT",
+  "engines": { "hone": ">=0.1.0" },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "html",
+        "extensions": [".html", ".htm", ".xhtml", ".shtml"],
+        "aliases": ["HTML", "html"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "css",
+        "extensions": [".css"],
+        "aliases": ["CSS", "css"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "scss",
+        "extensions": [".scss"],
+        "aliases": ["SCSS", "scss"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "less",
+        "extensions": [".less"],
+        "aliases": ["Less", "less"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "vscode-html-language-server",
+        "name": "HTML Language Server",
+        "languageIds": ["html"],
+        "command": "vscode-html-language-server",
+        "args": ["--stdio"],
+        "transport": "stdio",
+        "initializationOptions": {
+          "embeddedLanguages": { "css": true, "javascript": true },
+          "provideFormatter": true
+        }
+      },
+      {
+        "id": "vscode-css-language-server",
+        "name": "CSS Language Server",
+        "languageIds": ["css", "scss", "less"],
+        "command": "vscode-css-language-server",
+        "args": ["--stdio"],
+        "transport": "stdio",
+        "initializationOptions": { "provideFormatter": true }
+      }
+    ],
+    "commands": [
+      { "command": "hone.html.expandAbbreviation", "title": "Emmet: Expand Abbreviation", "category": "HTML" },
+      { "command": "hone.html.wrapWithAbbreviation", "title": "Emmet: Wrap with Abbreviation", "category": "HTML" },
+      { "command": "hone.html.removeTag", "title": "Remove Tag", "category": "HTML" },
+      { "command": "hone.html.updateTag", "title": "Update Tag", "category": "HTML" },
+      { "command": "hone.css.colorPicker", "title": "Pick Color", "category": "CSS" }
+    ],
+    "snippets": [
+      { "language": "html", "path": "./snippets/html.json" },
+      { "language": "css", "path": "./snippets/css.json" }
+    ],
+    "configuration": {
+      "title": "HTML & CSS",
+      "properties": {
+        "html.autoClosingTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-close HTML tags"
+        },
+        "html.autoRenameTag": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-rename matching tags"
+        },
+        "html.format.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable HTML formatting"
+        },
+        "html.format.wrapLineLength": {
+          "type": "number",
+          "default": 120,
+          "description": "Maximum line length before wrapping"
+        },
+        "css.validate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable CSS validation"
+        },
+        "css.lint.unknownProperties": {
+          "type": "string",
+          "default": "warning",
+          "enum": ["ignore", "warning", "error"],
+          "description": "Unknown property severity"
+        },
+        "emmet.triggerExpansionOnTab": {
+          "type": "boolean",
+          "default": true,
+          "description": "Expand Emmet on Tab"
+        },
+        "emmet.showAbbreviationSuggestions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Emmet abbreviations in suggestions"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.html.expandAbbreviation",
+        "key": "tab",
+        "mac": "tab",
+        "when": "editorTextFocus && editorLangId =~ /html|css|scss|less/ && emmet.triggerExpansionOnTab"
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "Class": {
+    "prefix": "cls",
+    "body": [
+      "class ${1:Name} {",
+      "public:",
+      "\t${1:Name}() = default;",
+      "\t~${1:Name}() = default;",
+      "",
+      "private:",
+      "\t${0}",
+      "};"
+    ],
+    "description": "Class declaration"
+  },
+  "Struct": {
+    "prefix": "st",
+    "body": ["struct ${1:Name} {", "\t${2:int} ${3:field};$0", "};"],
+    "description": "Struct declaration"
+  },
+  "Namespace": {
+    "prefix": "ns",
+    "body": ["namespace ${1:name} {", "", "${0}", "", "} // namespace ${1:name}"],
+    "description": "Namespace"
+  },
+  "Template Function": {
+    "prefix": "tfn",
+    "body": ["template <typename ${1:T}>", "${2:void} ${3:name}(${4:${1:T}} ${5:val}) {", "\t${0}", "}"],
+    "description": "Template function"
+  },
+  "Template Class": {
+    "prefix": "tcls",
+    "body": [
+      "template <typename ${1:T}>",
+      "class ${2:Name} {",
+      "public:",
+      "\texplicit ${2:Name}(${1:T} value) : value_{value} {}",
+      "",
+      "private:",
+      "\t${1:T} value_;$0",
+      "};"
+    ],
+    "description": "Template class"
+  },
+  "Constructor": {
+    "prefix": "ctor",
+    "body": ["${1:ClassName}(${2:params}) : ${3:member_{member}} {", "\t${0}", "}"],
+    "description": "Constructor with initializer list"
+  },
+  "Lambda": {
+    "prefix": "lam",
+    "body": ["[${1:&}](${2:params}) ${3:-> ${4:void}} {", "\t${0}", "}"],
+    "description": "Lambda expression"
+  },
+  "Range-based For": {
+    "prefix": "forr",
+    "body": ["for (${1:const auto&} ${2:item} : ${3:container}) {", "\t${0}", "}"],
+    "description": "Range-based for loop"
+  },
+  "Auto Variable": {
+    "prefix": "auto",
+    "body": ["auto ${1:name} = ${0};"],
+    "description": "Auto variable"
+  },
+  "Unique Ptr": {
+    "prefix": "uniq",
+    "body": ["auto ${1:ptr} = std::make_unique<${2:Type}>(${0});"],
+    "description": "std::make_unique"
+  },
+  "Shared Ptr": {
+    "prefix": "shar",
+    "body": ["auto ${1:ptr} = std::make_shared<${2:Type}>(${0});"],
+    "description": "std::make_shared"
+  },
+  "Vector": {
+    "prefix": "vec",
+    "body": ["std::vector<${1:int}> ${2:v};$0"],
+    "description": "std::vector"
+  },
+  "Map": {
+    "prefix": "map",
+    "body": ["std::map<${1:std::string}, ${2:int}> ${3:m};$0"],
+    "description": "std::map"
+  },
+  "Cout": {
+    "prefix": "cout",
+    "body": ["std::cout << ${1:value} << std::endl;"],
+    "description": "std::cout"
+  }
+}

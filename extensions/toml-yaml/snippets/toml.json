@@ -1,0 +1,62 @@
+{
+  "Table": {
+    "prefix": "tbl",
+    "body": ["[${1:table}]", "${2:key} = ${3:\"value\"}$0"],
+    "description": "TOML table"
+  },
+  "Array of Tables": {
+    "prefix": "atbl",
+    "body": ["[[${1:array}]]", "${2:key} = ${3:\"value\"}$0"],
+    "description": "TOML array of tables"
+  },
+  "Key-Value String": {
+    "prefix": "kvs",
+    "body": ["${1:key} = \"${2:value}\""],
+    "description": "Key-value string pair"
+  },
+  "Key-Value Number": {
+    "prefix": "kvn",
+    "body": ["${1:key} = ${2:42}"],
+    "description": "Key-value number pair"
+  },
+  "Key-Value Boolean": {
+    "prefix": "kvb",
+    "body": ["${1:key} = ${2:true}"],
+    "description": "Key-value boolean pair"
+  },
+  "Inline Array": {
+    "prefix": "arr",
+    "body": ["${1:key} = [${2:\"value1\"}, ${3:\"value2\"}]"],
+    "description": "Inline array"
+  },
+  "Inline Table": {
+    "prefix": "itbl",
+    "body": ["${1:key} = {${2:nested_key} = ${3:\"value\"}}"],
+    "description": "Inline table"
+  },
+  "Cargo Package": {
+    "prefix": "cpkg",
+    "body": [
+      "[package]",
+      "name = \"${1:my-crate}\"",
+      "version = \"${2:0.1.0}\"",
+      "edition = \"${3:2021}\"",
+      "description = \"${4:A Rust crate}\"",
+      "license = \"${5:MIT}\"",
+      "",
+      "[dependencies]",
+      "$0"
+    ],
+    "description": "Cargo.toml package section"
+  },
+  "Cargo Dependency": {
+    "prefix": "cdep",
+    "body": ["${1:crate-name} = \"${2:*}\""],
+    "description": "Cargo dependency"
+  },
+  "Cargo Dev Dependency": {
+    "prefix": "cdevdep",
+    "body": ["${1:crate-name} = { version = \"${2:*}\", optional = ${3:true} }"],
+    "description": "Cargo dev dependency"
+  }
+}

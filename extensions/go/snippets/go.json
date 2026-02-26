@@ -1,0 +1,87 @@
+{
+  "Package Declaration": {
+    "prefix": "pkg",
+    "body": ["package ${1:main}"],
+    "description": "Package declaration"
+  },
+  "Import": {
+    "prefix": "imp",
+    "body": ["import \"${1:fmt}\""],
+    "description": "Import single package"
+  },
+  "Import Block": {
+    "prefix": "impb",
+    "body": ["import (", "\t\"${1:fmt}\"$0", ")"],
+    "description": "Import block"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": ["func ${1:name}(${2:params}) ${3:error} {", "\t${0}", "}"],
+    "description": "Function declaration"
+  },
+  "Main Function": {
+    "prefix": "main",
+    "body": ["func main() {", "\t${0}", "}"],
+    "description": "Main function"
+  },
+  "Struct": {
+    "prefix": "st",
+    "body": ["type ${1:Name} struct {", "\t${2:Field} ${3:string}", "}"],
+    "description": "Struct declaration"
+  },
+  "Interface": {
+    "prefix": "iface",
+    "body": ["type ${1:Name} interface {", "\t${2:Method}() ${3:error}", "}"],
+    "description": "Interface declaration"
+  },
+  "If Error": {
+    "prefix": "ife",
+    "body": ["if err != nil {", "\treturn ${1:err}", "}"],
+    "description": "If error return"
+  },
+  "If Error Wrap": {
+    "prefix": "ifew",
+    "body": ["if err != nil {", "\treturn fmt.Errorf(\"${1}: %w\", err)", "}"],
+    "description": "If error return wrapped"
+  },
+  "For Range": {
+    "prefix": "forr",
+    "body": ["for ${1:i}, ${2:v} := range ${3:slice} {", "\t${0}", "}"],
+    "description": "For range loop"
+  },
+  "Goroutine": {
+    "prefix": "go",
+    "body": ["go func() {", "\t${0}", "}()"],
+    "description": "Goroutine"
+  },
+  "Channel": {
+    "prefix": "ch",
+    "body": ["ch := make(chan ${1:int}, ${2:1})"],
+    "description": "Channel"
+  },
+  "Select": {
+    "prefix": "sel",
+    "body": ["select {", "case ${1:v} := <-${2:ch}:", "\t${0}", "}"],
+    "description": "Select statement"
+  },
+  "Test Function": {
+    "prefix": "test",
+    "body": ["func Test${1:Name}(t *testing.T) {", "\t${0}", "}"],
+    "description": "Test function"
+  },
+  "Benchmark Function": {
+    "prefix": "bench",
+    "body": ["func Benchmark${1:Name}(b *testing.B) {", "\tfor i := 0; i < b.N; i++ {", "\t\t${0}", "\t}", "}"],
+    "description": "Benchmark function"
+  },
+  "Fmt Println": {
+    "prefix": "pln",
+    "body": ["fmt.Println(${0})"],
+    "description": "fmt.Println"
+  },
+  "Fmt Printf": {
+    "prefix": "pf",
+    "body": ["fmt.Printf(\"${1}\\n\", ${0})"],
+    "description": "fmt.Printf"
+  }
+}

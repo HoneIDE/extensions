@@ -1,0 +1,115 @@
+{
+  "id": "hone.go",
+  "name": "Go",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "Go language support powered by gopls",
+  "license": "MIT",
+  "engines": { "hone": ">=0.1.0" },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:go",
+    "onLanguage:gomod",
+    "workspaceContains:go.mod"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "go",
+        "extensions": [".go"],
+        "aliases": ["Go", "go"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "gomod",
+        "extensions": ["go.mod"],
+        "aliases": ["Go Module"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "gopls",
+        "name": "gopls",
+        "languageIds": ["go", "gomod"],
+        "command": "gopls",
+        "args": ["serve"],
+        "transport": "stdio",
+        "initializationOptions": {
+          "ui.completion.usePlaceholders": true,
+          "ui.diagnostic.staticcheck": false
+        },
+        "settings": {
+          "gopls": {
+            "formatting.gofumpt": false,
+            "ui.completion.usePlaceholders": true
+          }
+        }
+      }
+    ],
+    "commands": [
+      { "command": "hone.go.test", "title": "Run Test", "category": "Go" },
+      { "command": "hone.go.testFunction", "title": "Run Test at Cursor", "category": "Go" },
+      { "command": "hone.go.tidy", "title": "Go Mod Tidy", "category": "Go" },
+      { "command": "hone.go.generateTests", "title": "Generate Tests", "category": "Go" },
+      { "command": "hone.go.addTags", "title": "Add Struct Tags", "category": "Go" },
+      { "command": "hone.go.fillStruct", "title": "Fill Struct Literal", "category": "Go" },
+      { "command": "hone.go.toggleTestFile", "title": "Toggle Test File", "category": "Go" },
+      { "command": "hone.go.restartServer", "title": "Restart Server", "category": "Go" }
+    ],
+    "snippets": [
+      { "language": "go", "path": "./snippets/go.json" }
+    ],
+    "configuration": {
+      "title": "Go",
+      "properties": {
+        "go.gopath": {
+          "type": "string",
+          "default": "",
+          "description": "Override GOPATH"
+        },
+        "go.formatTool": {
+          "type": "string",
+          "default": "goimports",
+          "enum": ["gofmt", "goimports", "golines"],
+          "description": "Format tool"
+        },
+        "go.lintTool": {
+          "type": "string",
+          "default": "staticcheck",
+          "enum": ["staticcheck", "golangci-lint"],
+          "description": "Lint tool"
+        },
+        "go.buildFlags": {
+          "type": "array",
+          "default": [],
+          "description": "Build flags passed to go commands"
+        },
+        "go.testFlags": {
+          "type": "array",
+          "default": [],
+          "description": "Additional flags for go test"
+        },
+        "go.useLanguageServer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use gopls language server"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.go.test",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorTextFocus && editorLangId == go"
+      },
+      {
+        "command": "hone.go.toggleTestFile",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus && editorLangId == go"
+      }
+    ]
+  }
+}

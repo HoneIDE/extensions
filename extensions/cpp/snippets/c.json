@@ -1,0 +1,64 @@
+{
+  "Include": {
+    "prefix": "inc",
+    "body": ["#include <${1:stdio.h}>"],
+    "description": "Include system header"
+  },
+  "Include Local": {
+    "prefix": "incl",
+    "body": ["#include \"${1:header.h}\""],
+    "description": "Include local header"
+  },
+  "Main Function": {
+    "prefix": "main",
+    "body": ["int main(int argc, char *argv[]) {", "\t${0}", "\treturn 0;", "}"],
+    "description": "Main function"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": ["${1:void} ${2:name}(${3:params}) {", "\t${0}", "}"],
+    "description": "Function definition"
+  },
+  "Struct": {
+    "prefix": "st",
+    "body": ["typedef struct {", "\t${1:int} ${2:field};", "} ${3:Name};$0"],
+    "description": "Typedef struct"
+  },
+  "If": {
+    "prefix": "if",
+    "body": ["if (${1:condition}) {", "\t${0}", "}"],
+    "description": "If statement"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": ["for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {", "\t${0}", "}"],
+    "description": "For loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": ["while (${1:condition}) {", "\t${0}", "}"],
+    "description": "While loop"
+  },
+  "Printf": {
+    "prefix": "pf",
+    "body": ["printf(\"${1}\\n\"${2:, ${3:args}});"],
+    "description": "printf"
+  },
+  "Header Guard": {
+    "prefix": "guard",
+    "body": [
+      "#ifndef ${1:HEADER_H}",
+      "#define ${1:HEADER_H}",
+      "",
+      "${0}",
+      "",
+      "#endif /* ${1:HEADER_H} */"
+    ],
+    "description": "Header guard"
+  },
+  "Malloc": {
+    "prefix": "mal",
+    "body": ["${1:Type} *${2:ptr} = malloc(sizeof(${1:Type}) * ${3:n});"],
+    "description": "malloc"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "Function Definition": {
+    "prefix": "def",
+    "body": [
+      "def ${1:function_name}(${2:params})${3: -> ${4:None}}:",
+      "\t${5:\"\"\"${6:Docstring.}\"\"\"}",
+      "\t${0:pass}"
+    ],
+    "description": "Function definition"
+  },
+  "Class Definition": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ClassName}${2:(${3:BaseClass})}:",
+      "\t${4:\"\"\"${5:Class docstring.}\"\"\"}",
+      "",
+      "\tdef __init__(self${6:, ${7:args}}):",
+      "\t\t${0:pass}"
+    ],
+    "description": "Class definition"
+  },
+  "If Name Main": {
+    "prefix": "ifmain",
+    "body": [
+      "if __name__ == '__main__':",
+      "\t${0:main()}"
+    ],
+    "description": "if __name__ == '__main__'"
+  },
+  "Try Except": {
+    "prefix": "tryex",
+    "body": [
+      "try:",
+      "\t${1:pass}",
+      "except ${2:Exception} as ${3:e}:",
+      "\t${0:raise}"
+    ],
+    "description": "Try/except block"
+  },
+  "Try Except Finally": {
+    "prefix": "tryexf",
+    "body": [
+      "try:",
+      "\t${1:pass}",
+      "except ${2:Exception} as ${3:e}:",
+      "\t${4:raise}",
+      "finally:",
+      "\t${0:pass}"
+    ],
+    "description": "Try/except/finally block"
+  },
+  "List Comprehension": {
+    "prefix": "lc",
+    "body": ["[${1:expr} for ${2:item} in ${3:iterable}${4: if ${5:condition}}]$0"],
+    "description": "List comprehension"
+  },
+  "Dictionary Comprehension": {
+    "prefix": "dc",
+    "body": ["{${1:key}: ${2:value} for ${3:item} in ${4:iterable}${5: if ${6:condition}}}$0"],
+    "description": "Dictionary comprehension"
+  },
+  "With Statement": {
+    "prefix": "with",
+    "body": [
+      "with ${1:expression} as ${2:variable}:",
+      "\t${0:pass}"
+    ],
+    "description": "With statement (context manager)"
+  },
+  "Async Function": {
+    "prefix": "adef",
+    "body": [
+      "async def ${1:function_name}(${2:params})${3: -> ${4:None}}:",
+      "\t${0:pass}"
+    ],
+    "description": "Async function definition"
+  },
+  "Dataclass": {
+    "prefix": "dataclass",
+    "body": [
+      "from dataclasses import dataclass",
+      "",
+      "@dataclass",
+      "class ${1:ClassName}:",
+      "\t${2:field}: ${3:str}$0"
+    ],
+    "description": "Dataclass definition"
+  }
+}

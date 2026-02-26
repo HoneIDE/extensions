@@ -1,0 +1,85 @@
+{
+  "id": "hone.markdown",
+  "name": "Markdown",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "Markdown language support with live preview, formatting commands, and snippet library",
+  "license": "MIT",
+  "engines": { "hone": ">=0.1.0" },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "markdown",
+        "extensions": [".md", ".markdown", ".mdown", ".mkd", ".mdx"],
+        "aliases": ["Markdown", "markdown"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "commands": [
+      { "command": "hone.markdown.showPreview", "title": "Open Preview", "category": "Markdown" },
+      { "command": "hone.markdown.showPreviewToSide", "title": "Open Preview to the Side", "category": "Markdown" },
+      { "command": "hone.markdown.toggleBold", "title": "Toggle Bold", "category": "Markdown" },
+      { "command": "hone.markdown.toggleItalic", "title": "Toggle Italic", "category": "Markdown" },
+      { "command": "hone.markdown.toggleCode", "title": "Toggle Code", "category": "Markdown" },
+      { "command": "hone.markdown.toggleCodeBlock", "title": "Toggle Code Block", "category": "Markdown" },
+      { "command": "hone.markdown.toggleStrikethrough", "title": "Toggle Strikethrough", "category": "Markdown" },
+      { "command": "hone.markdown.insertLink", "title": "Insert Link", "category": "Markdown" },
+      { "command": "hone.markdown.insertImage", "title": "Insert Image", "category": "Markdown" },
+      { "command": "hone.markdown.insertTable", "title": "Insert Table", "category": "Markdown" },
+      { "command": "hone.markdown.generateToc", "title": "Generate Table of Contents", "category": "Markdown" },
+      { "command": "hone.markdown.updateToc", "title": "Update Table of Contents", "category": "Markdown" }
+    ],
+    "snippets": [
+      { "language": "markdown", "path": "./snippets/markdown.json" }
+    ],
+    "configuration": {
+      "title": "Markdown",
+      "properties": {
+        "markdown.preview.fontSize": {
+          "type": "number",
+          "default": 14,
+          "description": "Preview font size in pixels"
+        },
+        "markdown.preview.lineHeight": {
+          "type": "number",
+          "default": 1.6,
+          "description": "Preview line height"
+        },
+        "markdown.preview.scrollSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sync scrolling between editor and preview"
+        },
+        "markdown.preview.typographer": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable typographic replacements (smart quotes, dashes)"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.markdown.showPreviewToSide",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "hone.markdown.toggleBold",
+        "key": "ctrl+b",
+        "mac": "cmd+b",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "hone.markdown.toggleItalic",
+        "key": "ctrl+i",
+        "mac": "cmd+i",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ]
+  }
+}

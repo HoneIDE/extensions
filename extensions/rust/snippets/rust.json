@@ -1,0 +1,112 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": ["fn ${1:name}(${2:params}) ${3:-> ${4:()}} {", "\t${0}", "}"],
+    "description": "Function declaration"
+  },
+  "Public Function": {
+    "prefix": "pfn",
+    "body": ["pub fn ${1:name}(${2:params}) ${3:-> ${4:()}} {", "\t${0}", "}"],
+    "description": "Public function declaration"
+  },
+  "Struct": {
+    "prefix": "st",
+    "body": ["struct ${1:Name} {", "\t${2:field}: ${3:Type},$0", "}"],
+    "description": "Struct declaration"
+  },
+  "Public Struct": {
+    "prefix": "pst",
+    "body": ["pub struct ${1:Name} {", "\tpub ${2:field}: ${3:Type},$0", "}"],
+    "description": "Public struct declaration"
+  },
+  "Enum": {
+    "prefix": "en",
+    "body": ["enum ${1:Name} {", "\t${2:Variant},$0", "}"],
+    "description": "Enum declaration"
+  },
+  "Impl": {
+    "prefix": "impl",
+    "body": ["impl ${1:Type} {", "\tfn ${2:new}() -> Self {", "\t\t${0}", "\t}", "}"],
+    "description": "Impl block"
+  },
+  "Trait": {
+    "prefix": "trait",
+    "body": ["trait ${1:Name} {", "\tfn ${2:method}(&self)${3: -> ${4:()}};$0", "}"],
+    "description": "Trait declaration"
+  },
+  "Match": {
+    "prefix": "match",
+    "body": ["match ${1:expr} {", "\t${2:pattern} => ${3:{}},", "\t_ => ${0:{}},", "}"],
+    "description": "Match expression"
+  },
+  "If Let": {
+    "prefix": "ifl",
+    "body": ["if let ${1:Some(val)} = ${2:expr} {", "\t${0}", "}"],
+    "description": "if let expression"
+  },
+  "While Let": {
+    "prefix": "whl",
+    "body": ["while let ${1:Some(val)} = ${2:expr} {", "\t${0}", "}"],
+    "description": "while let expression"
+  },
+  "Vec Macro": {
+    "prefix": "vec",
+    "body": ["vec![${0}]"],
+    "description": "Vec macro"
+  },
+  "println": {
+    "prefix": "pln",
+    "body": ["println!(\"${1}\", ${0});"],
+    "description": "println! macro"
+  },
+  "eprintln": {
+    "prefix": "epln",
+    "body": ["eprintln!(\"${1}\", ${0});"],
+    "description": "eprintln! macro"
+  },
+  "Use": {
+    "prefix": "use",
+    "body": ["use ${1:crate::${2:module}};$0"],
+    "description": "Use declaration"
+  },
+  "Test Module": {
+    "prefix": "testmod",
+    "body": [
+      "#[cfg(test)]",
+      "mod tests {",
+      "\tuse super::*;",
+      "",
+      "\t#[test]",
+      "\tfn ${1:test_name}() {",
+      "\t\t${0}",
+      "\t}",
+      "}"
+    ],
+    "description": "Test module"
+  },
+  "Test Function": {
+    "prefix": "test",
+    "body": ["#[test]", "fn ${1:test_name}() {", "\t${0}", "}"],
+    "description": "Test function"
+  },
+  "Derive": {
+    "prefix": "der",
+    "body": ["#[derive(${1:Debug, Clone})]"],
+    "description": "Derive attribute"
+  },
+  "Async Function": {
+    "prefix": "afn",
+    "body": ["async fn ${1:name}(${2:params}) ${3:-> ${4:()}} {", "\t${0}", "}"],
+    "description": "Async function"
+  },
+  "Result Return": {
+    "prefix": "res",
+    "body": ["Result<${1:()}, ${2:Box<dyn std::error::Error>}>"],
+    "description": "Result type"
+  },
+  "Option Return": {
+    "prefix": "opt",
+    "body": ["Option<${1:()}>"],
+    "description": "Option type"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "HTML5 Boilerplate": {
+    "prefix": "html5",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"${1:en}\">",
+      "<head>",
+      "\t<meta charset=\"UTF-8\" />",
+      "\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+      "\t<title>${2:Document}</title>",
+      "</head>",
+      "<body>",
+      "\t${0}",
+      "</body>",
+      "</html>"
+    ],
+    "description": "HTML5 document boilerplate"
+  },
+  "Link Stylesheet": {
+    "prefix": "link",
+    "body": ["<link rel=\"stylesheet\" href=\"${1:styles.css}\" />"],
+    "description": "Link to stylesheet"
+  },
+  "Script": {
+    "prefix": "script",
+    "body": ["<script src=\"${1:script.js}\"></script>"],
+    "description": "Script tag"
+  },
+  "Div": {
+    "prefix": "div",
+    "body": ["<div class=\"${1:container}\">", "\t${0}", "</div>"],
+    "description": "Div with class"
+  },
+  "Section": {
+    "prefix": "sec",
+    "body": ["<section>", "\t<h2>${1:Section Title}</h2>", "\t${0}", "</section>"],
+    "description": "Section element"
+  },
+  "Article": {
+    "prefix": "art",
+    "body": ["<article>", "\t<h2>${1:Article Title}</h2>", "\t${0}", "</article>"],
+    "description": "Article element"
+  },
+  "Nav": {
+    "prefix": "nav",
+    "body": ["<nav>", "\t<ul>", "\t\t<li><a href=\"${1:#}\">${2:Link}</a></li>", "\t</ul>", "</nav>"],
+    "description": "Navigation element"
+  },
+  "Form": {
+    "prefix": "form",
+    "body": [
+      "<form action=\"${1:#}\" method=\"${2:post}\">",
+      "\t<label for=\"${3:field}\">${4:Label}</label>",
+      "\t<input type=\"${5:text}\" id=\"${3:field}\" name=\"${3:field}\" />",
+      "\t<button type=\"submit\">${6:Submit}</button>",
+      "</form>"
+    ],
+    "description": "Form element"
+  },
+  "Input": {
+    "prefix": "inp",
+    "body": ["<input type=\"${1:text}\" id=\"${2:name}\" name=\"${2:name}\" placeholder=\"${3}\" />"],
+    "description": "Input element"
+  },
+  "Image": {
+    "prefix": "img",
+    "body": ["<img src=\"${1:image.png}\" alt=\"${2:description}\" />"],
+    "description": "Image element"
+  },
+  "Anchor": {
+    "prefix": "a",
+    "body": ["<a href=\"${1:#}\">${2:Link text}</a>"],
+    "description": "Anchor element"
+  },
+  "Button": {
+    "prefix": "btn",
+    "body": ["<button type=\"${1:button}\">${0:Click me}</button>"],
+    "description": "Button element"
+  },
+  "Table": {
+    "prefix": "tbl",
+    "body": [
+      "<table>",
+      "\t<thead>",
+      "\t\t<tr>",
+      "\t\t\t<th>${1:Header}</th>",
+      "\t\t</tr>",
+      "\t</thead>",
+      "\t<tbody>",
+      "\t\t<tr>",
+      "\t\t\t<td>${0:Data}</td>",
+      "\t\t</tr>",
+      "\t</tbody>",
+      "</table>"
+    ],
+    "description": "Table element"
+  },
+  "Meta": {
+    "prefix": "meta",
+    "body": ["<meta name=\"${1:description}\" content=\"${2}\" />"],
+    "description": "Meta tag"
+  },
+  "Comment": {
+    "prefix": "com",
+    "body": ["<!-- ${0} -->"],
+    "description": "HTML comment"
+  }
+}

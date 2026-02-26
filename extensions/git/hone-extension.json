@@ -1,0 +1,169 @@
+{
+  "id": "hone.git",
+  "name": "Git",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "Git source control integration with blame, graph, and branch management",
+  "license": "MIT",
+  "engines": {
+    "hone": ">=0.1.0"
+  },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "workspaceContains:.git",
+    "*"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hone.git.stageFile",
+        "title": "Stage File",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.unstageFile",
+        "title": "Unstage File",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.stageAll",
+        "title": "Stage All Changes",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.commitAll",
+        "title": "Commit All",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.commit",
+        "title": "Commit Staged",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.push",
+        "title": "Push",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.pull",
+        "title": "Pull",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.fetch",
+        "title": "Fetch",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.createBranch",
+        "title": "Create Branch",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.switchBranch",
+        "title": "Switch Branch",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.deleteBranch",
+        "title": "Delete Branch",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.viewLog",
+        "title": "View Git Log",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.viewGraph",
+        "title": "View Git Graph",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.toggleBlame",
+        "title": "Toggle Blame Annotations",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.viewFileHistory",
+        "title": "View File History",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.diffWithPrevious",
+        "title": "Diff with Previous Revision",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.stash",
+        "title": "Stash Changes",
+        "category": "Git"
+      },
+      {
+        "command": "hone.git.stashPop",
+        "title": "Pop Latest Stash",
+        "category": "Git"
+      }
+    ],
+    "configuration": {
+      "title": "Git",
+      "properties": {
+        "git.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Git integration"
+        },
+        "git.path": {
+          "type": "string",
+          "default": "git",
+          "description": "Path to the Git executable"
+        },
+        "git.autofetch": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically fetch from remotes periodically"
+        },
+        "git.autofetchPeriod": {
+          "type": "number",
+          "default": 180,
+          "description": "Period in seconds between automatic fetches"
+        },
+        "git.blame.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inline blame annotations"
+        },
+        "git.blame.format": {
+          "type": "string",
+          "default": "${author}, ${date} - ${message}",
+          "description": "Format string for blame annotations"
+        },
+        "git.confirmSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Confirm before synchronizing git repositories"
+        },
+        "git.enableSmartCommit": {
+          "type": "boolean",
+          "default": false,
+          "description": "Commit all changes when there are no staged changes"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.git.commit",
+        "key": "ctrl+shift+g ctrl+enter",
+        "mac": "cmd+shift+g cmd+enter",
+        "when": "scmFocus"
+      },
+      {
+        "command": "hone.git.toggleBlame",
+        "key": "ctrl+shift+g b",
+        "mac": "cmd+shift+g b",
+        "when": "editorTextFocus"
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "hone.rust",
+  "name": "Rust",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "Rust language support powered by rust-analyzer",
+  "license": "MIT",
+  "engines": {
+    "hone": ">=0.1.0"
+  },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:rust",
+    "workspaceContains:Cargo.toml"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rust",
+        "extensions": [".rs"],
+        "aliases": ["Rust", "rs"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "rust-analyzer",
+        "name": "rust-analyzer",
+        "languageIds": ["rust"],
+        "command": "rust-analyzer",
+        "args": [],
+        "transport": "stdio",
+        "initializationOptions": {
+          "checkOnSave": {
+            "command": "check"
+          },
+          "procMacro": {
+            "enable": true
+          }
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "hone.rust.run",
+        "title": "Run",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.check",
+        "title": "Check",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.test",
+        "title": "Test",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.expandMacro",
+        "title": "Expand Macro",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.viewHir",
+        "title": "View HIR",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.openDocs",
+        "title": "Open Docs",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.parentModule",
+        "title": "Parent Module",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.matchingBrace",
+        "title": "Matching Brace",
+        "category": "Rust"
+      },
+      {
+        "command": "hone.rust.restartServer",
+        "title": "Restart Server",
+        "category": "Rust"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rust",
+        "path": "./snippets/rust.json"
+      }
+    ],
+    "configuration": {
+      "title": "Rust",
+      "properties": {
+        "rust.checkOnSave.command": {
+          "type": "string",
+          "default": "check",
+          "description": "Cargo command to use for check on save"
+        },
+        "rust.cargo.features": {
+          "type": "array",
+          "default": [],
+          "description": "List of features to activate"
+        },
+        "rust.cargo.allFeatures": {
+          "type": "boolean",
+          "default": false,
+          "description": "Activate all available features"
+        },
+        "rust.procMacro.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable support for procedural macros"
+        },
+        "rust.inlayHints.typeHints.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inlay type hints"
+        },
+        "rust.inlayHints.parameterHints.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inlay parameter hints"
+        },
+        "rust.inlayHints.chainingHints.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inlay chaining hints"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.rust.run",
+        "key": "ctrl+shift+f5",
+        "mac": "cmd+shift+f5",
+        "when": "editorTextFocus && editorLangId == rust"
+      },
+      {
+        "command": "hone.rust.test",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorTextFocus && editorLangId == rust"
+      }
+    ]
+  }
+}

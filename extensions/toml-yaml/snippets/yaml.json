@@ -1,0 +1,71 @@
+{
+  "Key-Value": {
+    "prefix": "kv",
+    "body": ["${1:key}: ${2:value}"],
+    "description": "Key-value pair"
+  },
+  "List Item": {
+    "prefix": "li",
+    "body": ["- ${0:item}"],
+    "description": "List item"
+  },
+  "Mapping": {
+    "prefix": "map",
+    "body": ["${1:key}:", "\t${2:nested_key}: ${3:value}"],
+    "description": "YAML mapping"
+  },
+  "Anchor": {
+    "prefix": "anc",
+    "body": ["&${1:anchor}", "${2:key}: ${3:value}"],
+    "description": "YAML anchor"
+  },
+  "Alias": {
+    "prefix": "ali",
+    "body": ["*${1:anchor}"],
+    "description": "YAML alias"
+  },
+  "Multiline String": {
+    "prefix": "ml",
+    "body": ["${1:key}: |", "\t${0:line one}"],
+    "description": "Multiline string (literal block)"
+  },
+  "Folded String": {
+    "prefix": "fold",
+    "body": ["${1:key}: >", "\t${0:folded content}"],
+    "description": "Folded string"
+  },
+  "GitHub Action Step": {
+    "prefix": "ghstep",
+    "body": [
+      "- name: ${1:Step Name}",
+      "  uses: ${2:actions/checkout}@${3:v4}",
+      "  with:",
+      "    ${4:key}: ${5:value}"
+    ],
+    "description": "GitHub Actions step"
+  },
+  "GitHub Action Job": {
+    "prefix": "ghjob",
+    "body": [
+      "${1:build}:",
+      "  runs-on: ${2:ubuntu-latest}",
+      "  steps:",
+      "    - uses: actions/checkout@v4",
+      "    - name: ${3:Run step}",
+      "      run: ${4:echo \"Hello\"}"
+    ],
+    "description": "GitHub Actions job"
+  },
+  "Docker Compose Service": {
+    "prefix": "dcsvc",
+    "body": [
+      "${1:service-name}:",
+      "  image: ${2:image:tag}",
+      "  ports:",
+      "    - \"${3:8080}:${4:8080}\"",
+      "  environment:",
+      "    ${5:ENV_VAR}: ${6:value}"
+    ],
+    "description": "Docker Compose service"
+  }
+}

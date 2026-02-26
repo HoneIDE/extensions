@@ -1,0 +1,140 @@
+{
+  "id": "hone.toml-yaml",
+  "name": "TOML & YAML",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "TOML and YAML language support with schema validation via Taplo and yaml-language-server",
+  "license": "MIT",
+  "engines": { "hone": ">=0.1.0" },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:toml",
+    "onLanguage:yaml",
+    "workspaceContains:Cargo.toml",
+    "workspaceContains:**/*.yml",
+    "workspaceContains:**/*.yaml"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "toml",
+        "extensions": [".toml"],
+        "aliases": ["TOML", "toml"],
+        "filenames": ["Cargo.toml", "pyproject.toml", "Pipfile", "netlify.toml"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "yaml",
+        "extensions": [".yml", ".yaml"],
+        "aliases": ["YAML", "yaml"],
+        "filenames": [".clang-format", ".clang-tidy"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "taplo",
+        "name": "Taplo TOML Language Server",
+        "languageIds": ["toml"],
+        "command": "taplo",
+        "args": ["lsp", "stdio"],
+        "transport": "stdio",
+        "initializationOptions": {
+          "formatter": {
+            "alignEntries": false,
+            "arrayTrailingComma": true,
+            "columnWidth": 80
+          }
+        }
+      },
+      {
+        "id": "yaml-language-server",
+        "name": "YAML Language Server",
+        "languageIds": ["yaml"],
+        "command": "yaml-language-server",
+        "args": ["--stdio"],
+        "transport": "stdio",
+        "initializationOptions": {},
+        "settings": {
+          "yaml": {
+            "schemas": {
+              "https://json.schemastore.org/github-workflow.json": ".github/workflows/*.yml",
+              "https://json.schemastore.org/gitlab-ci.json": ".gitlab-ci.yml",
+              "https://json.schemastore.org/docker-compose.json": "docker-compose*.yml",
+              "https://json.schemastore.org/mkdocs.json": "mkdocs.yml",
+              "https://json.schemastore.org/pre-commit-config.json": ".pre-commit-config.yaml"
+            },
+            "format": { "enable": true },
+            "validate": true,
+            "hover": true,
+            "completion": true
+          }
+        }
+      }
+    ],
+    "commands": [
+      { "command": "hone.toml.restartServer", "title": "Restart TOML Server", "category": "TOML" },
+      { "command": "hone.yaml.restartServer", "title": "Restart YAML Server", "category": "YAML" }
+    ],
+    "snippets": [
+      { "language": "toml", "path": "./snippets/toml.json" },
+      { "language": "yaml", "path": "./snippets/yaml.json" }
+    ],
+    "configuration": {
+      "title": "TOML & YAML",
+      "properties": {
+        "toml.formatter.alignEntries": {
+          "type": "boolean",
+          "default": false,
+          "description": "Align consecutive entries in TOML tables"
+        },
+        "toml.formatter.arrayTrailingComma": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add trailing comma after last element in TOML arrays"
+        },
+        "toml.formatter.columnWidth": {
+          "type": "number",
+          "default": 80,
+          "description": "Maximum column width for TOML formatter"
+        },
+        "toml.schemas": {
+          "type": "array",
+          "default": [],
+          "description": "Custom TOML schema associations"
+        },
+        "yaml.schemas": {
+          "type": "object",
+          "default": {},
+          "description": "Custom YAML schema associations (schema URL to file glob)"
+        },
+        "yaml.format.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable YAML formatting"
+        },
+        "yaml.format.singleQuote": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use single quotes in YAML strings"
+        },
+        "yaml.validate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable YAML validation"
+        },
+        "yaml.hover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable hover documentation for YAML"
+        },
+        "yaml.completion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable YAML completions"
+        }
+      }
+    },
+    "keybindings": []
+  }
+}

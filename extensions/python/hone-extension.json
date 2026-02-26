@@ -1,0 +1,137 @@
+{
+  "id": "hone.python",
+  "name": "Python",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "Python language support with Pyright-powered IntelliSense, linting, and debugging",
+  "license": "MIT",
+  "engines": {
+    "hone": ">=0.1.0"
+  },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:python",
+    "workspaceContains:**/*.py",
+    "workspaceContains:Pipfile",
+    "workspaceContains:pyproject.toml"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "python",
+        "extensions": [".py", ".pyw", ".pyi"],
+        "aliases": ["Python", "py"],
+        "filenames": ["SConstruct", "SConscript"],
+        "firstLine": "^#!.*\\bpython[23w]?\\b",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "pyright",
+        "name": "Pyright",
+        "languageIds": ["python"],
+        "command": "pyright-langserver",
+        "args": ["--stdio"],
+        "transport": "stdio",
+        "initializationOptions": {},
+        "settings": {
+          "python.analysis.typeCheckingMode": "basic",
+          "python.analysis.autoImportCompletions": true,
+          "python.analysis.diagnosticMode": "openFilesOnly"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "hone.python.runFile",
+        "title": "Run Python File",
+        "category": "Python"
+      },
+      {
+        "command": "hone.python.runSelection",
+        "title": "Run Selection/Line in Python Terminal",
+        "category": "Python"
+      },
+      {
+        "command": "hone.python.selectInterpreter",
+        "title": "Select Python Interpreter",
+        "category": "Python"
+      },
+      {
+        "command": "hone.python.createVirtualEnvironment",
+        "title": "Create Virtual Environment",
+        "category": "Python"
+      },
+      {
+        "command": "hone.python.restartServer",
+        "title": "Restart Language Server",
+        "category": "Python"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./snippets/python.json"
+      }
+    ],
+    "configuration": {
+      "title": "Python",
+      "properties": {
+        "python.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Path to the Python interpreter"
+        },
+        "python.analysis.typeCheckingMode": {
+          "type": "string",
+          "default": "basic",
+          "enum": ["off", "basic", "standard", "strict"],
+          "enumDescriptions": [
+            "No type checking",
+            "Basic type checking rules",
+            "Standard type checking rules",
+            "Strict type checking rules"
+          ],
+          "description": "Level of type checking analysis"
+        },
+        "python.analysis.autoImportCompletions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include auto-import suggestions in completions"
+        },
+        "python.analysis.diagnosticMode": {
+          "type": "string",
+          "default": "openFilesOnly",
+          "enum": ["openFilesOnly", "workspace"],
+          "description": "Scope of analysis for diagnostics"
+        },
+        "python.formatting.provider": {
+          "type": "string",
+          "default": "none",
+          "enum": ["none", "black", "ruff", "autopep8", "yapf"],
+          "description": "Python formatting provider"
+        },
+        "python.linting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable linting"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.python.runFile",
+        "key": "ctrl+shift+f10",
+        "mac": "cmd+shift+f10",
+        "when": "editorTextFocus && editorLangId == python"
+      },
+      {
+        "command": "hone.python.runSelection",
+        "key": "shift+enter",
+        "mac": "shift+enter",
+        "when": "editorTextFocus && editorLangId == python"
+      }
+    ]
+  }
+}

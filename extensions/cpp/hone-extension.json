@@ -1,0 +1,91 @@
+{
+  "id": "hone.cpp",
+  "name": "C/C++",
+  "version": "1.0.0",
+  "publisher": "hone",
+  "description": "C, C++, and Objective-C language support powered by clangd",
+  "license": "MIT",
+  "engines": { "hone": ">=0.1.0" },
+  "main": "src/index.ts",
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:objective-c",
+    "workspaceContains:compile_commands.json",
+    "workspaceContains:CMakeLists.txt"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "c",
+        "extensions": [".c", ".h"],
+        "aliases": ["C", "c"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "cpp",
+        "extensions": [".cpp", ".cc", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++"],
+        "aliases": ["C++", "cpp"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "objective-c",
+        "extensions": [".m", ".mm"],
+        "aliases": ["Objective-C", "objc"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "lspServers": [
+      {
+        "id": "clangd",
+        "name": "clangd",
+        "languageIds": ["c", "cpp", "objective-c"],
+        "command": "clangd",
+        "args": ["--background-index", "--clang-tidy"],
+        "transport": "stdio",
+        "initializationOptions": {}
+      }
+    ],
+    "commands": [
+      { "command": "hone.cpp.switchHeaderSource", "title": "Switch Header/Source", "category": "C/C++" },
+      { "command": "hone.cpp.restartServer", "title": "Restart Server", "category": "C/C++" }
+    ],
+    "snippets": [
+      { "language": "c", "path": "./snippets/c.json" },
+      { "language": "cpp", "path": "./snippets/cpp.json" }
+    ],
+    "configuration": {
+      "title": "C/C++",
+      "properties": {
+        "cpp.clangdPath": {
+          "type": "string",
+          "default": "clangd",
+          "description": "Path to clangd executable"
+        },
+        "cpp.clangdArgs": {
+          "type": "array",
+          "default": [],
+          "description": "Additional arguments for clangd"
+        },
+        "cpp.compileCommands": {
+          "type": "string",
+          "default": "",
+          "description": "Path to compile_commands.json directory"
+        },
+        "cpp.fallbackFlags": {
+          "type": "array",
+          "default": ["-std=c++17"],
+          "description": "Compiler flags when no compile_commands.json"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "hone.cpp.switchHeaderSource",
+        "key": "alt+o",
+        "mac": "alt+o",
+        "when": "editorTextFocus && editorLangId =~ /c|cpp|objective-c/"
+      }
+    ]
+  }
+}

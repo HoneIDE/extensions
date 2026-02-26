@@ -1,0 +1,93 @@
+{
+  "Import Default": {
+    "prefix": "impd",
+    "body": ["import ${2:name} from '${1:module}';$0"],
+    "description": "Import default export"
+  },
+  "Import Named": {
+    "prefix": "imp",
+    "body": ["import { $2 } from '${1:module}';$0"],
+    "description": "Import named exports"
+  },
+  "Export Default": {
+    "prefix": "expd",
+    "body": ["export default $1;$0"],
+    "description": "Export default"
+  },
+  "Export Named Function": {
+    "prefix": "expf",
+    "body": [
+      "export function ${1:name}(${2:params}): ${3:void} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Export named function"
+  },
+  "Arrow Function": {
+    "prefix": "af",
+    "body": ["const ${1:name} = (${2:params})${3: => ${4}} => {", "\t$0", "};"],
+    "description": "Arrow function"
+  },
+  "Async Arrow Function": {
+    "prefix": "aaf",
+    "body": ["const ${1:name} = async (${2:params})${3} => {", "\t$0", "};"],
+    "description": "Async arrow function"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": ["function ${1:name}(${2:params}): ${3:void} {", "\t$0", "}"],
+    "description": "Function declaration"
+  },
+  "Interface": {
+    "prefix": "intf",
+    "body": ["interface ${1:Name} {", "\t$0", "}"],
+    "description": "Interface declaration"
+  },
+  "Type Alias": {
+    "prefix": "type",
+    "body": ["type ${1:Name} = ${2:string};$0"],
+    "description": "Type alias"
+  },
+  "Class": {
+    "prefix": "cls",
+    "body": [
+      "class ${1:Name} {",
+      "\tconstructor(${2:params}) {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Class declaration"
+  },
+  "Try Catch": {
+    "prefix": "trycatch",
+    "body": [
+      "try {",
+      "\t$1",
+      "} catch (${2:error}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Try/catch block"
+  },
+  "Console Log": {
+    "prefix": "clg",
+    "body": ["console.log($1);$0"],
+    "description": "Console log"
+  },
+  "Console Error": {
+    "prefix": "cle",
+    "body": ["console.error($1);$0"],
+    "description": "Console error"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": ["if (${1:condition}) {", "\t$0", "}"],
+    "description": "If statement"
+  },
+  "For Of": {
+    "prefix": "forof",
+    "body": ["for (const ${1:item} of ${2:iterable}) {", "\t$0", "}"],
+    "description": "For...of loop"
+  }
+}

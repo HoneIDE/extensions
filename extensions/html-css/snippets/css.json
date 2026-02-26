@@ -1,0 +1,95 @@
+{
+  "Flexbox Container": {
+    "prefix": "flex",
+    "body": [
+      "${1:.container} {",
+      "\tdisplay: flex;",
+      "\tflex-direction: ${2:row};",
+      "\talign-items: ${3:center};",
+      "\tjustify-content: ${4:center};",
+      "}"
+    ],
+    "description": "Flexbox container"
+  },
+  "Grid Container": {
+    "prefix": "grid",
+    "body": [
+      "${1:.container} {",
+      "\tdisplay: grid;",
+      "\tgrid-template-columns: ${2:repeat(3, 1fr)};",
+      "\tgap: ${3:1rem};",
+      "}"
+    ],
+    "description": "CSS Grid container"
+  },
+  "Media Query": {
+    "prefix": "mq",
+    "body": [
+      "@media (${1:max-width}: ${2:768px}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Media query"
+  },
+  "Custom Property": {
+    "prefix": "var",
+    "body": ["--${1:property-name}: ${2:value};"],
+    "description": "CSS custom property (variable)"
+  },
+  "Use Custom Property": {
+    "prefix": "varf",
+    "body": ["var(--${1:property-name})"],
+    "description": "Use CSS custom property"
+  },
+  "Animation": {
+    "prefix": "anim",
+    "body": [
+      "@keyframes ${1:name} {",
+      "\tfrom {",
+      "\t\t${2:opacity: 0;}",
+      "\t}",
+      "\tto {",
+      "\t\t${0:opacity: 1;}",
+      "\t}",
+      "}"
+    ],
+    "description": "CSS animation keyframes"
+  },
+  "Transition": {
+    "prefix": "trans",
+    "body": ["transition: ${1:all} ${2:0.3s} ${3:ease};"],
+    "description": "CSS transition"
+  },
+  "Box Shadow": {
+    "prefix": "bsh",
+    "body": ["box-shadow: ${1:0} ${2:2px} ${3:4px} ${4:rgba(0,0,0,0.1)};"],
+    "description": "Box shadow"
+  },
+  "Border Radius": {
+    "prefix": "br",
+    "body": ["border-radius: ${1:4px};"],
+    "description": "Border radius"
+  },
+  "Reset": {
+    "prefix": "reset",
+    "body": [
+      "*, *::before, *::after {",
+      "\tbox-sizing: border-box;",
+      "\tmargin: 0;",
+      "\tpadding: 0;",
+      "}"
+    ],
+    "description": "CSS reset"
+  },
+  "Root Variables": {
+    "prefix": "root",
+    "body": [
+      ":root {",
+      "\t--color-primary: ${1:#007bff};",
+      "\t--color-bg: ${2:#ffffff};",
+      "\t--font-size-base: ${3:16px};",
+      "}"
+    ],
+    "description": "Root CSS variables"
+  }
+}

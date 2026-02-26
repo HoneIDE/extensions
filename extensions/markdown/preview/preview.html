@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' vscode-resource:; script-src 'unsafe-inline'; img-src https: data: vscode-resource:;" />
+  <title>Markdown Preview</title>
+  <link rel="stylesheet" href="preview.css" />
+</head>
+<body>
+  <article id="content">
+    <!-- Markdown content will be injected here by the extension -->
+  </article>
+  <script>
+    // Receive updates from extension host
+    window.addEventListener('message', (event) => {
+      const message = event.data;
+      if (message.type === 'update') {
+        document.getElementById('content').innerHTML = message.html;
+      }
+      if (message.type === 'scroll') {
+        window.scrollTo(0, message.position * document.body.scrollHeight);
+      }
+    });
+
+    // Report scroll position back for sync
+    let scrollTimer = null;
+    window.addEventListener('scroll', () => {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const position = window.scrollY / document.body.scrollHeight;
+        window.parent.postMessage({ type: 'scroll', position }, '*');
+      }, 50);
+    });
+  </script>
+</body>
+</html>

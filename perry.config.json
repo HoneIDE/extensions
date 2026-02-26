@@ -1,0 +1,16 @@
+{
+  "version": "1",
+  "compiler": {
+    "target": "native",
+    "outputType": "dylib",
+    "optimize": "release"
+  },
+  "extensions": {
+    "baseDir": "extensions",
+    "outputDir": "dist"
+  },
+  "api": {
+    "package": "@honeide/api",
+    "version": ">=0.1.0"
+  }
+}
