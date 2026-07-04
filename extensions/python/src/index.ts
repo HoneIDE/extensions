@@ -123,9 +123,58 @@ export function activate(context: hone.ExtensionContext): void {
 async function discoverPythonInterpreters(): Promise<
   Array<{ path: string; version: string; isVenv: boolean }>
 > {
-  // Implementation: search PATH, common locations, .venv directories
-  // Return list of discovered interpreters
-  return [];
+  // Extensions run under Perry with only the @honeide/api surface available
+  // (no Node fs/child_process), so discovery uses hone.env — the same PATH and
+  // file-existence helpers that shared/lsp-helpers.ts relies on.
+  const results: Array<{ path: string; version: string; isVenv: boolean }> = [];
+  const seen: Record<string, boolean> = {};
+
+  const add = (candidate: string, isVenv: boolean): void => {
+    if (!candidate || seen[candidate]) return;
+    seen[candidate] = true;
+    results.push({ path: candidate, version: pythonVersionLabel(candidate), isVenv });
+  };
+
+  try {
+    const names = ['python3', 'python'];
+
+    // 1. Interpreters resolvable on PATH.
+    for (const name of names) {
+      const resolved = hone.env.which(name);
+      if (resolved) add(resolved, false);
+    }
+
+    // 2. Common system install locations.
+    const commonDirs = ['/usr/bin', '/usr/local/bin', '/opt/homebrew/bin'];
+    for (const dir of commonDirs) {
+      for (const name of names) {
+        const candidate = `${dir}/${name}`;
+        if (hone.env.fileExists(candidate)) add(candidate, false);
+      }
+    }
+
+    // 3. Virtual environments at each workspace root.
+    const folders = hone.workspace.workspaceFolders ?? [];
+    for (const folder of folders) {
+      const root = folder.uri.fsPath;
+      const venvPaths = [`${root}/.venv/bin/python`, `${root}/venv/bin/python`];
+      for (const candidate of venvPaths) {
+        if (hone.env.fileExists(candidate)) add(candidate, true);
+      }
+    }
+  } catch {
+    return results;
+  }
+
+  return results;
+}
+
+function pythonVersionLabel(execPath: string): string {
+  // Best-effort label from the executable path — extensions cannot spawn a
+  // process to read the real `python --version` string.
+  const slash = execPath.lastIndexOf('/');
+  const name = slash >= 0 ? execPath.slice(slash + 1) : execPath;
+  return name.indexOf('python3') >= 0 ? 'Python 3' : 'Python';
 }
 
 function updatePythonStatusBar(item: hone.StatusBarItem, pythonPath: string): void {
